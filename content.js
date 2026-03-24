@@ -8,7 +8,7 @@
   if (window.__docGrabberLoaded) return;
   window.__docGrabberLoaded = true;
 
-  const VERSION = '1.2.0';
+  const VERSION = '1.2.1';
   const STORAGE_KEY = 'doc_grabber_pages';
   const POS_KEY = 'doc_grabber_btn_pos';
 
@@ -42,6 +42,8 @@
     '.social-share', '.share', '.comments', '#comments', '.cookie-notice',
     '.popup', '.modal', '.feedback', '.rating', '.edit-link',
     '[aria-hidden="true"]',
+    // 过滤插件自己的元素
+    '[data-dg-ignore]',
   ];
 
   function extractContent() {
@@ -175,6 +177,7 @@
 
     const t = document.createElement('div');
     t.id = 'dg-toast';
+    t.setAttribute('data-dg-ignore', '');
     const colors = { success: '#1a7a4a', error: '#c0392b', info: '#2980b9', warn: '#d68910' };
     t.style.cssText = `
       position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
@@ -200,6 +203,7 @@
 
     const wrap = document.createElement('div');
     wrap.id = 'dg-float';
+    wrap.setAttribute('data-dg-ignore', '');
     wrap.style.cssText = `
       position: fixed; right: ${pos.right}px; bottom: ${pos.bottom}px;
       z-index: 2147483646; user-select: none;
@@ -307,6 +311,7 @@
 
     const tb = document.createElement('div');
     tb.id = 'dg-toolbar';
+    tb.setAttribute('data-dg-ignore', '');
     tb.style.cssText = `
       position: fixed; right: 24px; bottom: 170px;
       width: 300px; background: #fff;
@@ -529,6 +534,7 @@
 
     const modal = document.createElement('div');
     modal.id = 'dg-preview-modal';
+    modal.setAttribute('data-dg-ignore', '');
     modal.style.cssText = `
       position: fixed; inset: 0; z-index: 2147483646;
       background: rgba(0,0,0,0.5); display: flex;
@@ -585,6 +591,7 @@
 
     const menu = document.createElement('div');
     menu.id = 'dg-export-menu';
+    menu.setAttribute('data-dg-ignore', '');
     menu.style.cssText = `
       position: fixed; right: 90px; bottom: 170px; z-index: 2147483647;
       background: #fff; border-radius: 12px;

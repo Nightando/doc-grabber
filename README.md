@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Chrome-Extension-green?logo=googlechrome" alt="Chrome Extension">
   <img src="https://img.shields.io/badge/Manifest-V3-blue" alt="Manifest V3">
   <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT License">
-  <img src="https://img.shields.io/badge/Version-1.2.0-orange" alt="v1.2.0">
+  <img src="https://img.shields.io/badge/Version-1.2.1-orange" alt="v1.2.1">
 </p>
 
 ---
